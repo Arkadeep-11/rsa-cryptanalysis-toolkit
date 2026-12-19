@@ -1,4 +1,4 @@
-from rsacore import gcd,eea,modinverse,modexp,isprime
+from rsacore import gcd,eea,modinverse,modexp,isprime,genprime
 
 print(gcd(64,40))
 print(gcd(27,63))
@@ -11,3 +11,5 @@ print(isprime(122))
 print(isprime(221))
 print(isprime(13927))
 print(isprime(1))
+print(genprime(6))
+print(genprime(4))

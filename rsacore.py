@@ -69,3 +69,13 @@ def isprime(n) :
     return True
 
 
+def genprime(bits) :
+    if bits<2 :
+        raise ValueError("Bit length must be atleast two")
+    while True :
+        t=random.getrandbits(bits)|1
+        t=t|(1<<(bits-1))
+        if isprime(t) :
+            return t
+
+
