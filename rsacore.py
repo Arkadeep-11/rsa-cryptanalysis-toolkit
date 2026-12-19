@@ -1,7 +1,7 @@
 
 import random 
 
-def gcd(a,b) :
+def gcd(a,b) :                        
     while b!=0 :
         a,b=b,a%b
     return abs(a)
@@ -95,3 +95,27 @@ def keygen(bits) :
     privatekey=(n,d)
     return publickey,privatekey
 
+
+def msgtonum(message) :
+    msgbyte=message.encode("utf-8")
+    return int.from_bytes(msgbyte , byteorder = "big")
+
+
+def numtomsg(number) :
+    bytelen=(number.bit_length()+7)//8
+    msgbyte=number.to_bytes(bytelen , byteorder = "big")
+    return msgbyte.decode("utf-8")
+
+
+def encrypt(message,publickey) :
+    n,e=publickey
+    if message<0 or message>=n :
+        raise ValueError("Message number should be between 0 and n-1.")
+    return modexp(message , e , n)
+
+
+def decrypt(cipher,privatekey) :
+    n,d=privatekey
+    if cipher<0 or cipher>=n :
+        raise ValueError("Ciphertext number must be between 0 and n-1.")
+    return modexp(cipher , d , n)

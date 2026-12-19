@@ -1,22 +1,35 @@
-from rsacore import gcd,eea,modinverse,modexp,isprime,genprime,keygen
+from rsacore import keygen
+from rsacore import msgtonum , numtomsg
+from rsacore import encrypt , decrypt 
 
-bits=int(input("Enter the key size in bits : "))
-pubkey,pvtkey=keygen(bits)
+bits = int(input("Enter the size of key in bits : "))
+pubkey , pvtkey = keygen(bits)
 n,e=pubkey
-_,d=pvtkey
+_,d=pvtkey 
 print("Public key : ", pubkey)
 print("Private key : ", pvtkey)
-print("Bit size of key : " , pubkey[0].bit_length())
-p=next(i for i in range(2,n) if n%i==0)
-q=n//p
-phi=(p-1)*(q-1)
-print("primes : ",p,q)
-print("Totient : ",phi)
-print("Public exp : ",e)
-print("Private exp : ",d)
-print("Modulus : ",n)
-print("GCD check : ", gcd(e,phi))
-print("Verification check :" , (e*d)%phi)
 
+message = input("Enter your message : ")
 
+mnum=msgtonum(message)
 
+cnum=encrypt(mnum,pubkey)
+
+print("Original message number:", mnum)
+print("RSA modulus:", n)
+print("Original number < modulus:", mnum < n)
+print("Decrypted number:", cnum)
+print("Numbers match:", mnum == cnum)
+
+mnum1=decrypt(cnum,pvtkey)
+
+decryptmes=numtomsg(mnum1)
+
+print("Message : ",message)
+print("Decrypted message : ",decryptmes)
+
+print(mnum)
+print(cnum)
+print(mnum1)
+
+print("Test passed : ",message==decryptmes)
