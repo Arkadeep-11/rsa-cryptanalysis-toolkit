@@ -107,15 +107,32 @@ def numtomsg(number) :
     return msgbyte.decode("utf-8")
 
 
-def encrypt(message,publickey) :
+def encrypt(messagenum,publickey) :
     n,e=publickey
-    if message<0 or message>=n :
+    if messagenum<0 or messagenum>=n :
         raise ValueError("Message number should be between 0 and n-1.")
-    return modexp(message , e , n)
+    return modexp(messagenum , e , n)
 
 
-def decrypt(cipher,privatekey) :
+def decrypt(ciphernum,privatekey) :
     n,d=privatekey
-    if cipher<0 or cipher>=n :
+    if ciphernum<0 or ciphernum>=n :
         raise ValueError("Ciphertext number must be between 0 and n-1.")
-    return modexp(cipher , d , n)
+    return modexp(ciphernum , d , n)
+
+
+def signature(messagenum,privatekey) :
+    n,d=privatekey
+    if messagenum<0 or messagenum>=n :
+        raise ValueError("Message number must be between 0 and n-1")
+    return modexp(messagenum , d , n)
+
+
+def verify(messagenum , signaturenum , publickey) :
+    n,e=publickey
+    if messagenum<0 or messagenum>=n :
+        return False
+    if signaturenum<0 or signaturenum>=n :
+        return False 
+    recover=modexp(signaturenum , e , n)
+    return recover==messagenum
