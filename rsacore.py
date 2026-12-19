@@ -1,8 +1,11 @@
 
+import random 
+
 def gcd(a,b) :
     while b!=0 :
         a,b=b,a%b
     return abs(a)
+
 
 def eea(a,b) :
     ro,r=a,b
@@ -15,18 +18,19 @@ def eea(a,b) :
         to,t=t,to-q*t
     return ro,so,to   
 
+
 def modinverse(a,m) :
     g,x,y=eea(a,m)
     if g!=1 :
         raise ValueError("Modular inverse does not exist")
     return x%m
 
+
 def modexp(a,b,m) :
     if m<=0 :
         raise ValueError("Modulus must be positive")
     if b<0 :
         raise ValueError("Exponent must be non-negative")
-
     res=1
     a=a%m
     while b>0 :
@@ -35,4 +39,33 @@ def modexp(a,b,m) :
         a=(a*a)%m
         b=b//2
     return res%m
+
+
+def isprime(n) :
+    if n<2 :
+        return False 
+    rounds=40
+    smallprimes=(2,3,5,7,11,13,17,19,23,29,31,37)
+    for p in smallprimes :
+        if n==p :
+            return True
+        if n%p==0 :
+            return False
+    d=n-1
+    s=0
+    while d%2==0 :
+        d=d//2
+        s=s+1
+    for _ in range(rounds) :
+        a=random.randint(2,n-2)
+        x=modexp(a,d,n)
+        if x==1 or x==n-1 :
+            continue
+        for _ in range(s-1) :
+            x=(x*x)%n
+            if x==n-1 :
+                break
+        else : return False
+    return True
+
 
