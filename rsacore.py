@@ -13,4 +13,11 @@ def eea(a,b) :
         ro,r=r,ro-q*r
         so,s=s,so-q*s
         to,t=t,to-q*t
-    return ro,so,to    
+    return ro,so,to   
+
+def modinverse(a,m) :
+    g,x,y=eea(a,m)
+    if g!=1 :
+        raise ValueError("Modular inverse does not exist")
+    return x%m
+ 
