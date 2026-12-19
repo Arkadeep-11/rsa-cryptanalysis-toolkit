@@ -79,3 +79,19 @@ def genprime(bits) :
             return t
 
 
+def keygen(bits) :
+    p=genprime(bits//2)
+    q=genprime(bits-bits//2)
+    while p==q :
+        q=genprime(bits-bits//2)
+    n=p*q;
+    phi=(p-1)*(q-1)
+    while True :
+        e=random.randint(3,phi-1)
+        if gcd(e,phi)==1 :
+            break
+    d=modinverse(e,phi)
+    publickey=(n,e)
+    privatekey=(n,d)
+    return publickey,privatekey
+

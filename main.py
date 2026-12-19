@@ -1,15 +1,22 @@
-from rsacore import gcd,eea,modinverse,modexp,isprime,genprime
+from rsacore import gcd,eea,modinverse,modexp,isprime,genprime,keygen
 
-print(gcd(64,40))
-print(gcd(27,63))
-print(eea(3,20))
-print(modinverse(3,20))
-print(modexp(10,10,7))
-print(pow(10,10,7))
-print(isprime(41))
-print(isprime(122))
-print(isprime(221))
-print(isprime(13927))
-print(isprime(1))
-print(genprime(6))
-print(genprime(4))
+bits=int(input("Enter the key size in bits : "))
+pubkey,pvtkey=keygen(bits)
+n,e=pubkey
+_,d=pvtkey
+print("Public key : ", pubkey)
+print("Private key : ", pvtkey)
+print("Bit size of key : " , pubkey[0].bit_length())
+p=next(i for i in range(2,n) if n%i==0)
+q=n//p
+phi=(p-1)*(q-1)
+print("primes : ",p,q)
+print("Totient : ",phi)
+print("Public exp : ",e)
+print("Private exp : ",d)
+print("Modulus : ",n)
+print("GCD check : ", gcd(e,phi))
+print("Verification check :" , (e*d)%phi)
+
+
+
