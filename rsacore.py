@@ -86,10 +86,13 @@ def keygen(bits) :
         q=genprime(bits-bits//2)
     n=p*q;
     phi=(p-1)*(q-1)
-    while True :
-        e=random.randint(3,phi-1)
-        if gcd(e,phi)==1 :
-            break
+    e=65537
+    if e>=phi or gcd(e,phi)!=1 :
+        while True :
+            e=random.randint(3,phi-1)
+            if gcd(e,phi)==1 :
+               break
+   
     d=modinverse(e,phi)
     publickey=(n,e)
     privatekey=(n,d)
